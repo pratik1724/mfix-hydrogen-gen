@@ -25,7 +25,8 @@ const SimulationDashboard = () => {
     catalyst_porosity: 0.4,
     catalyst_particle_size: 0.003,
     pre_exponential_factor: 4.225e15,
-    activation_energy: 240100
+    activation_energy: 240100,
+    use_mfix: false
   });
 
   const [defaults, setDefaults] = useState(null);
