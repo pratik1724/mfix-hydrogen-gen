@@ -53,6 +53,7 @@ class SimulationResult(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     status: str
     case_id: str
+    simulation_mode: Optional[str] = "Analytical"
     input_parameters: Dict[str, Any]
     hydrogen_production: Dict[str, float]
     conversion_efficiency: Dict[str, float]
