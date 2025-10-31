@@ -237,7 +237,7 @@ const ResultsView = ({ results }) => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="bg-purple-50 rounded-lg p-4">
               <div className="text-purple-600 text-sm font-medium mb-1">Space Velocity</div>
-              <div className="text-purple-900 font-bold text-xl">{results.performance_metrics.space_velocity_h-1.toFixed(1)} h⁻¹</div>
+              <div className="text-purple-900 font-bold text-xl">{results.performance_metrics['space_velocity_h-1'].toFixed(1)} h⁻¹</div>
             </div>
             <div className="bg-indigo-50 rounded-lg p-4">
               <div className="text-indigo-600 text-sm font-medium mb-1">Residence Time</div>
