@@ -43,6 +43,7 @@ class SimulationParameters(BaseModel):
     catalyst_particle_size: float = Field(default=0.003, description="Catalyst particle diameter (m)", ge=0.001, le=0.01)
     pre_exponential_factor: float = Field(default=4.225e15, description="Pre-exponential factor (1/s)", ge=1e10, le=1e20)
     activation_energy: float = Field(default=240100, description="Activation energy (J/mol)", ge=100000, le=400000)
+    use_mfix: bool = Field(default=False, description="Use actual MFIX simulation (True) or fast analytical model (False)")
 
 
 class SimulationResult(BaseModel):
