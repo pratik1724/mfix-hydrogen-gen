@@ -264,52 +264,68 @@ LEGACY_MODE = .FALSE.
       END SUBROUTINE USR_RATES
 """
     
-    def run_simulation(self, case_dir):
+    def run_simulation(self, case_dir, use_mfix=True):
         """
         Run MFIX simulation and return results
+        
+        Args:
+            case_dir: Directory containing simulation files
+            use_mfix: If True, attempt to use MFIX. If False, use analytical model
         """
         try:
             # Change to case directory
             original_dir = os.getcwd()
             os.chdir(case_dir)
             
-            # Try to run MFIX
-            # Check for different MFIX executables
-            mfix_exe = None
-            possible_exes = ['mfix', 'run_mfix', 'pymfix', '/usr/local/mfix/bin/mfix']
-            
-            for exe in possible_exes:
-                if shutil.which(exe) or os.path.exists(exe):
-                    mfix_exe = exe
-                    break
-            
-            if mfix_exe:
-                # Run actual MFIX simulation
-                result = subprocess.run(
-                    [mfix_exe, '-f', 'mfix.dat'],
-                    capture_output=True,
-                    text=True,
-                    timeout=600  # 10 minute timeout
-                )
+            if use_mfix:
+                # Try to run MFIX
+                # Check for different MFIX executables
+                mfix_exe = None
+                possible_exes = ['mfix', 'run_mfix', 'pymfix', '/usr/local/mfix/bin/mfix']
                 
-                if result.returncode != 0:
-                    raise Exception(f"MFIX simulation failed: {result.stderr}")
+                for exe in possible_exes:
+                    if shutil.which(exe) or os.path.exists(exe):
+                        mfix_exe = exe
+                        break
                 
-                # Parse MFIX output files
-                results = self._parse_mfix_output(case_dir)
+                if mfix_exe:
+                    # Run actual MFIX simulation
+                    result = subprocess.run(
+                        [mfix_exe, '-f', 'mfix.dat'],
+                        capture_output=True,
+                        text=True,
+                        timeout=600  # 10 minute timeout
+                    )
+                    
+                    if result.returncode != 0:
+                        raise Exception(f"MFIX simulation failed: {result.stderr}")
+                    
+                    # Parse MFIX output files
+                    results = self._parse_mfix_output(case_dir)
+                    results['simulation_mode'] = 'MFIX CFD'
+                else:
+                    # MFIX not found
+                    raise Exception("MFIX executable not found. Please install MFIX or use analytical model.")
             else:
-                # MFIX not found - use analytical model
-                print("MFIX executable not found, using analytical SMR model")
+                # User chose analytical model
+                print("Using fast analytical SMR model")
                 results = self._analytical_smr_model(case_dir)
+                results['simulation_mode'] = 'Analytical'
             
             os.chdir(original_dir)
             return results
             
         except Exception as e:
             os.chdir(original_dir)
-            # Fallback to analytical model
-            print(f"Error running MFIX: {e}, using analytical model")
-            return self._analytical_smr_model(case_dir)
+            # If MFIX was requested but failed, raise error
+            if use_mfix:
+                raise Exception(f"MFIX simulation failed: {str(e)}. Try using the analytical model instead.")
+            else:
+                # Fallback to analytical model
+                print(f"Error: {e}, using analytical model")
+                results = self._analytical_smr_model(case_dir)
+                results['simulation_mode'] = 'Analytical'
+                return results
     
     def _parse_mfix_output(self, case_dir):
         """
