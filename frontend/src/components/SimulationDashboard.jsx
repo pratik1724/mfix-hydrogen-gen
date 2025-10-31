@@ -141,6 +141,46 @@ const SimulationDashboard = () => {
 
           {/* Setup Tab */}
           <TabsContent value="setup" className="space-y-6">
+            {/* Simulation Mode Toggle */}
+            <Card className="shadow-xl border-0 bg-gradient-to-br from-blue-50 to-cyan-50" data-testid="simulation-mode-card">
+              <CardContent className="pt-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-start gap-4">
+                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${parameters.use_mfix ? 'bg-gradient-to-br from-purple-500 to-pink-600' : 'bg-gradient-to-br from-green-500 to-emerald-600'}`}>
+                      {parameters.use_mfix ? <Zap className="w-6 h-6 text-white" /> : <Brain className="w-6 h-6 text-white" />}
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3 mb-2">
+                        <h3 className="text-lg font-semibold text-slate-900">Simulation Mode</h3>
+                        <Switch
+                          checked={parameters.use_mfix}
+                          onCheckedChange={(checked) => setParameters(prev => ({ ...prev, use_mfix: checked }))}
+                          data-testid="simulation-mode-toggle"
+                        />
+                      </div>
+                      {parameters.use_mfix ? (
+                        <div className="space-y-1">
+                          <p className="text-sm font-medium text-purple-700">Full MFIX CFD Simulation</p>
+                          <p className="text-xs text-slate-600">Uses actual MFIX solver for detailed computational fluid dynamics. Slower but highly accurate.</p>
+                          <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-2">
+                            <p className="text-xs text-amber-800">⚠️ Requires MFIX installation. May take several minutes to complete.</p>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="space-y-1">
+                          <p className="text-sm font-medium text-green-700">Fast Analytical Model</p>
+                          <p className="text-xs text-slate-600">Uses thermodynamic equilibrium and kinetic equations. Results in seconds with good accuracy.</p>
+                          <div className="bg-green-50 border border-green-200 rounded-lg px-3 py-2 mt-2">
+                            <p className="text-xs text-green-800">✓ Recommended for quick parametric studies and design exploration.</p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
             <Card className="shadow-xl border-0 bg-white/90 backdrop-blur" data-testid="setup-card">
               <CardHeader>
                 <CardTitle className="text-xl" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>Simulation Parameters</CardTitle>
