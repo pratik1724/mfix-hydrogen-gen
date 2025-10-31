@@ -5,8 +5,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Loader2, Flame, Activity, BarChart3, TrendingUp, Settings, Play, History } from 'lucide-react';
+import { Loader2, Flame, Activity, BarChart3, TrendingUp, Settings, Play, History, Zap, Brain } from 'lucide-react';
 import { toast } from 'sonner';
 import ResultsView from './ResultsView';
 import SimulationHistory from './SimulationHistory';
