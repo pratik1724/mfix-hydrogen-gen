@@ -95,8 +95,8 @@ async def run_simulation(params: SimulationParameters):
         # Create simulation case
         case_id, case_dir = mfix_sim.create_simulation_case(params.model_dump())
         
-        # Run simulation
-        results = mfix_sim.run_simulation(case_dir)
+        # Run simulation with user's choice
+        results = mfix_sim.run_simulation(case_dir, use_mfix=params.use_mfix)
         
         # Calculate simulation time
         sim_time = time.time() - start_time
