@@ -263,6 +263,12 @@ const ResultsView = ({ results }) => {
               <span className="font-medium">Case ID:</span> {results.case_id}
             </div>
             <div>
+              <span className="font-medium">Mode:</span>{' '}
+              <Badge variant="outline" className={results.simulation_mode === 'MFIX CFD' ? 'bg-purple-100 text-purple-700 border-purple-300' : 'bg-green-100 text-green-700 border-green-300'}>
+                {results.simulation_mode || 'Analytical'}
+              </Badge>
+            </div>
+            <div>
               <span className="font-medium">Simulation Time:</span> {results.simulation_time?.toFixed(2)}s
             </div>
             <div>
